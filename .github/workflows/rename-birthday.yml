@@ -1,0 +1,17 @@
+name: Rename birthday card
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f sheng-ri-he-qia-yang-pin.html birthday.html
+          rm .github/workflows/rename-birthday.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Rename birthday card to birthday.html"
+          git push
