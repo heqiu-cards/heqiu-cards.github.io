@@ -1,0 +1,17 @@
+name: Update Christmas card
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f sheng-dan-he-qia-yang-pin.html christmas.html
+          rm .github/workflows/update-christmas.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Christmas card to 3D version"
+          git push
